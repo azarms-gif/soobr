@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>SØBR</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Tipografía -->
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Oswald', sans-serif;
+      background-color: #0a0a0a;
+      color: #f5f5f5;
+    }
+
+    header {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 4rem;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      position: relative;
+    }
+
+    /* efecto glitch */
+    h1::after {
+      content: "SØBR";
+      position: absolute;
+      left: 2px;
+      top: 2px;
+      color: red;
+      opacity: 0.15;
+    }
+
+    h1 span {
+      color: #888;
+    }
+
+    p {
+      max-width: 600px;
+      opacity: 0.7;
+      line-height: 1.5;
+    }
+
+    section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    /* sección street */
+    .street {
+      background: #111;
+      border-top: 1px solid #222;
+      border-bottom: 1px solid #222;
+    }
+
+    .street h2 {
+      font-size: 2rem;
+      letter-spacing: 4px;
+    }
+
+    /* botón */
+    .btn {
+      margin-top: 20px;
+      padding: 12px 30px;
+      border: 1px solid #555;
+      background: transparent;
+      color: #f5f5f5;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #f5f5f5;
+      color: #0a0a0a;
+      transform: scale(1.05);
+    }
+
+    /* imagen */
+    img {
+      width: 250px;
+      margin-top: 20px;
+      opacity: 0.9;
+    }
+
+    footer {
+      padding: 20px;
+      font-size: 0.8rem;
+      opacity: 0.5;
+      text-align: center;
+    }
+
+    /* ANIMACIONES SCROLL */
+    .fade {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+
+    .fade.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* animación botón inicial */
+    header .btn {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeIn 1s ease forwards;
+      animation-delay: 0.8s;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>SØ<span>BR</span></h1>
+  <p>Menos ruido. Más intención.</p>
+  <button class="btn">Explorar</button>
+</header>
+
+<section class="street fade">
+  <h2>NO ES MODA</h2>
+  <p>Es decisión. Es proceso. Es disciplina.</p>
+</section>
+
+<section class="fade">
+  <h2>PRIMER DROP</h2>
+  <p>No todos lo van a entender.</p>
+  <img src="https://via.placeholder.com/250x350" alt="producto">
+</section>
+
+<section class="fade">
+  <h2>CONTACTO</h2>
+  <p>Instagram: @sobr.mx</p>
+</section>
+
+<footer>
+  <p>© 2026 SØBR</p>
+</footer>
+
+<!-- SCRIPT ANIMACIONES -->
+<script>
+  const elements = document.querySelectorAll('.fade');
+
+  const showOnScroll = () => {
+    const triggerBottom = window.innerHeight * 0.85;
+
+    elements.forEach(el => {
+      const boxTop = el.getBoundingClientRect().top;
+
+      if (boxTop < triggerBottom) {
+        el.classList.add('show');
+      }
+    });
+  };
+
+  window.addEventListener('scroll', showOnScroll);
+  showOnScroll();
+</script>
+
+</body>
+</html>
